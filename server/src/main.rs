@@ -51,8 +51,8 @@ CREATE TABLE IF NOT EXISTS patterns (
 "#;
 
 async fn db_pool() -> Pool {
-    let conn_str =
-        std::env::var("DATABASE_URL").unwrap_or_else(|_| "host=localhost user=thump password=thump dbname=thump".into());
+    let conn_str = std::env::var("DATABASE_URL")
+        .unwrap_or_else(|_| "host=localhost user=thump password=thump dbname=thump".into());
     let mgr_config = ManagerConfig {
         recycling_method: RecyclingMethod::Fast,
     };
